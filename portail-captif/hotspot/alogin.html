@@ -5,42 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="-1">
-<meta name="theme-color" content="#0b1f3a">
-<title>DAOUNA Wi-Fi · Connecté</title>
+<meta name="theme-color" content="#0f2a1c">
 <link rel="stylesheet" href="style.css">
+<title>$(hostname) · Connecté</title>
 <script>
-  // Renvoie vers la page demandée au départ après 2,5 secondes.
-  function startRedirect() {
-    setTimeout(function () { location.href = unescape('$(link-redirect-esc)'); }, 2500);
+  // Ouvre la petite fenêtre de statut (comme hotspot6), puis renvoie vers la page demandée.
+  function start() {
+    $(if popup == 'true')
+    try { open('$(link-status)', 'hotspot_status', 'toolbar=0,location=0,directories=0,status=0,menubar=0,resizable=1,width=340,height=560'); } catch (e) {}
+    $(endif)
+    setTimeout(function () { location.href = unescape('$(link-redirect-esc)'); }, 4000);
   }
 </script>
 </head>
-<body onload="startRedirect()">
-<main class="center">
-  <div class="box">
-    <div class="brand">
-      <div class="brand-mark"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div>
-      <div><div class="brand-name">DAOUNA <b>Wi-Fi</b></div><div class="brand-sub">DAOUNA-WIFI</div></div>
+<body onload="start()">
+<main class="wrap">
+  <header class="brand">
+    <div class="logo"><svg viewBox="0 0 64 64" role="img" aria-label="Logo Wi-Fi"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a0a"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><g transform="translate(12 10) scale(1.6667)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0"/><path class="arc" d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path class="arc" d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path class="arc" d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></g></svg></div>
+    <h1>DAOUNA</h1>
+    <p class="lead">Connexion Wi-Fi Haut Débit</p>
+    <div class="brand-bar"></div>
+  </header>
+  <div class="card">
+    <div class="state ok"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div>
+    <div class="welcome">
+      <div class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+      <small>Bienvenue</small>
+      <h2>$(if login-by == 'trial')Essai gratuit$(elif login-by != 'mac')$(username)$(else)Client$(endif)</h2>
     </div>
-    <div class="ticket">
-      <div class="ticket-head">
-        <div class="badge-ico ok"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7"/></svg></div>
-        <h2>Vous êtes connecté</h2>
-        <p>$(if login-by != 'mac')Bonne navigation, $(username).$(else)Bonne navigation !$(endif)</p>
-      </div>
-      <div class="perfo"></div>
-      <div class="ticket-body">
-        <table class="rows">
-          $(if session-time-left)<tr><td>Temps restant</td><td>$(session-time-left)</td></tr>$(endif)
-          <tr><td>Adresse IP</td><td>$(ip)</td></tr>
-        </table>
-        <p class="hint" style="text-align:center">Redirection vers votre page…</p>
-        <div class="progress"><span></span></div>
-        <a class="btn btn-primary" href="$(link-redirect)">Continuer la navigation</a>
-        <a class="btn btn-ghost" href="$(link-status)">Voir mon temps restant</a>
-      </div>
+    <p class="note">Vous êtes connecté au réseau <b>$(hostname)</b>.</p>
+    $(if session-time-left)<p class="big">$(session-time-left)</p><p class="big-label">Temps restant</p>$(endif)
+    <div class="bar"><span></span></div>
+    <div class="btn-row">
+      <a class="btn" href="$(link-redirect)">Continuer la navigation</a>
+      <a class="btn btn-line" href="$(link-status)">Vérifier mon statut</a>
     </div>
   </div>
+  <p class="foot">Pas connecté ? <a href="$(link-login)">Cliquez ici</a></p>
 </main>
 </body>
 </html>

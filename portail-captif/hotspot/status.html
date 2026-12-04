@@ -6,48 +6,73 @@ $(if refresh-timeout)<meta http-equiv="refresh" content="$(refresh-timeout-secs)
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="-1">
-<meta name="theme-color" content="#0b1f3a">
-<title>DAOUNA Wi-Fi · Statut</title>
+<meta name="theme-color" content="#0f2a1c">
 <link rel="stylesheet" href="style.css">
+<title>$(hostname) · Statut</title>
 <script>
+  $(if advert-pending == 'yes')
+  function openAdvert() {
+    var popup = open('$(link-advert)', 'hotspot_advert', '');
+    setTimeout(function () { try { popup.focus(); } catch (e) {} }, 1000);
+  }
+  $(endif)
   function openLogout() {
     if (window.name != 'hotspot_status') return true;
-    open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,width=360,height=520');
+    open('$(link-logout)', 'hotspot_logout', 'toolbar=0,location=0,directories=0,status=0,menubar=0,resizable=1,width=340,height=560');
     window.close();
     return false;
   }
 </script>
 </head>
-<body>
-<main class="center">
-  <div class="box">
-    <div class="brand">
-      <div class="brand-mark"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div>
-      <div><div class="brand-name">DAOUNA <b>Wi-Fi</b></div><div class="brand-sub">DAOUNA-WIFI</div></div>
+<body $(if advert-pending == 'yes')onload="openAdvert()"$(endif)>
+<main class="wrap">
+  <header class="brand">
+    <div class="logo"><svg viewBox="0 0 64 64" role="img" aria-label="Logo Wi-Fi"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a0a"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><g transform="translate(12 10) scale(1.6667)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0"/><path class="arc" d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path class="arc" d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path class="arc" d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></g></svg></div>
+    <h1>DAOUNA</h1>
+    <p class="lead">Connexion Wi-Fi Haut Débit</p>
+    <div class="brand-bar"></div>
+  </header>
+  <div class="card">
+    <div class="welcome">
+      <div class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+      <small>Bienvenue</small>
+      <h2>$(if login-by == 'trial')Essai gratuit$(elif login-by != 'mac')$(username)$(else)Client$(endif)</h2>
     </div>
-    <div class="ticket">
-      <div class="ticket-head">
-        <span class="ssid" style="color:var(--ok);background:#dff5ec;border-color:#bfe8d6"><span class="live"></span>En ligne</span>
-        <h2 style="margin-top:12px">$(if login-by != 'mac')$(username)$(else)Bienvenue$(endif)</h2>
-        <p>Votre session Internet est active.</p>
-      </div>
-      <div class="perfo"></div>
-      <div class="ticket-body">
-        <form action="$(link-logout)" name="logout" onsubmit="return openLogout()">
-          <table class="rows">
-            $(if session-time-left)<tr><td>Temps restant</td><td>$(session-time-left)</td></tr>$(endif)
-            <tr><td>Connecté depuis</td><td>$(uptime)</td></tr>
-            <tr><td>Données reçues</td><td>$(bytes-out-nice)</td></tr>
-            <tr><td>Données envoyées</td><td>$(bytes-in-nice)</td></tr>
-            <tr><td>Adresse IP</td><td>$(ip)</td></tr>
-            <tr><td>Adresse MAC</td><td>$(mac)</td></tr>
-          </table>
-          $(if login-by-mac != 'yes')<button class="btn btn-primary" type="submit">Se déconnecter</button>$(endif)
-        </form>
-        <p class="muted-center">Gardez cette page ouverte pour suivre votre temps.</p>
-      </div>
+    $(if session-time-left)<p class="big">$(session-time-left)</p><p class="big-label">Temps restant</p>$(endif)
+    <div class="rows">
+      <div><span>Adresse IP</span><b>$(ip)</b></div>
+      <div><span>Adresse MAC</span><b>$(mac)</b></div>
+      <div><span>Envoyé (upload)</span><b>$(bytes-in-nice)</b></div>
+      <div><span>Reçu (download)</span><b>$(bytes-out-nice)</b></div>
+      <div><span>Connecté depuis</span><b>$(uptime)</b></div>
+      $(if remain-bytes-total)<div><span>Données restantes</span><b>$(remain-bytes-total-nice)</b></div>$(endif)
+      $(if blocked == 'yes')<div><span>État</span><b class="warn"><a href="$(link-advert)" target="hotspot_advert">Publicité à voir</a></b></div>
+      $(elif refresh-timeout)<div><span>Actualisation</span><b>$(refresh-timeout)</b></div>$(endif)
+      <div id="exp-row" hidden><span>Expire le</span><b id="exp">…</b></div>
     </div>
+    $(if login-by-mac != 'yes')
+    <form action="$(link-logout)" name="logout" onsubmit="return openLogout()">
+      <button class="btn btn-line" type="submit">Se déconnecter</button>
+    </form>
+    $(endif)
   </div>
 </main>
+<script>
+/* Date d'expiration du ticket (facultatif, comme hotspot6) : nécessite un serveur Mikhmon.
+   Indiquez l'adresse de son fichier status.php et le nom de session Mikhmon, sinon laissez vide.
+   Exemple : 'http://192.168.88.10/mikhmonv2/status/status.php' et 'daouna'.
+   Ajoutez l'IP du serveur dans IP > Hotspot > Walled Garden IP. */
+var MIKHMON_STATUS_URL = '';
+var MIKHMON_SESSION = '';
+(function () {
+  if (!MIKHMON_STATUS_URL) return;
+  var row = document.getElementById('exp-row'), out = document.getElementById('exp');
+  var url = MIKHMON_STATUS_URL + '?name=' + encodeURIComponent('$(username)') + '&session=' + encodeURIComponent(MIKHMON_SESSION);
+  var f = document.createElement('iframe');
+  f.src = url; f.title = "Date d'expiration"; f.setAttribute('scrolling', 'no');
+  f.style.cssText = 'border:0;width:170px;height:22px;background:transparent;color-scheme:dark';
+  out.textContent = ''; out.appendChild(f); row.hidden = false;
+})();
+</script>
 </body>
 </html>

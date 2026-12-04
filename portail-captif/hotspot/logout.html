@@ -5,35 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="pragma" content="no-cache">
 <meta http-equiv="expires" content="-1">
-<meta name="theme-color" content="#0b1f3a">
-<title>DAOUNA Wi-Fi · Déconnecté</title>
+<meta name="theme-color" content="#0f2a1c">
 <link rel="stylesheet" href="style.css">
+<title>$(hostname) · Déconnecté</title>
+<script>
+  function openLogin() {
+    if (window.name != 'hotspot_logout') return true;
+    open('$(link-login)', '_blank', '');
+    window.close();
+    return false;
+  }
+</script>
 </head>
 <body>
-<main class="center">
-  <div class="box">
-    <div class="brand">
-      <div class="brand-mark"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/></svg></div>
-      <div><div class="brand-name">DAOUNA <b>Wi-Fi</b></div><div class="brand-sub">DAOUNA-WIFI</div></div>
+<main class="wrap">
+  <header class="brand">
+    <div class="logo"><svg viewBox="0 0 64 64" role="img" aria-label="Logo Wi-Fi"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a0a"/><stop offset="1" stop-color="#e8590c"/></linearGradient></defs><rect width="64" height="64" rx="18" fill="url(#lg)"/><g transform="translate(12 10) scale(1.6667)" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18l.01 0"/><path class="arc" d="M9.172 15.172a4 4 0 0 1 5.656 0"/><path class="arc" d="M6.343 12.343a8 8 0 0 1 11.314 0"/><path class="arc" d="M3.515 9.515c4.686 -4.687 12.284 -4.687 17 0"/></g></svg></div>
+    <h1>DAOUNA</h1>
+    <p class="lead">Connexion Wi-Fi Haut Débit</p>
+    <div class="brand-bar"></div>
+  </header>
+  <div class="card">
+    <div class="welcome">
+      <div class="avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div>
+      <small>Au revoir</small>
+      <h2>$(username)</h2>
     </div>
-    <div class="ticket">
-      <div class="ticket-head">
-        <div class="badge-ico info"><svg class="i" viewBox="0 0 24 24"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><path d="M12 2v10"/></svg></div>
-        <h2>Vous êtes déconnecté</h2>
-        <p>Merci d'avoir utilisé DAOUNA Wi-Fi.</p>
-      </div>
-      <div class="perfo"></div>
-      <div class="ticket-body">
-        <table class="rows">
-          <tr><td>Identifiant</td><td>$(username)</td></tr>
-          <tr><td>Durée de la session</td><td>$(uptime)</td></tr>
-          <tr><td>Données reçues</td><td>$(bytes-out-nice)</td></tr>
-          <tr><td>Données envoyées</td><td>$(bytes-in-nice)</td></tr>
-          $(if session-time-left)<tr><td>Temps restant sur le ticket</td><td>$(session-time-left)</td></tr>$(endif)
-        </table>
-        <a class="btn btn-primary" href="$(link-login)">Se reconnecter</a>
-      </div>
+    <p class="note">Vous êtes déconnecté du Wi-Fi.</p>
+    <div class="rows">
+      <div><span>Adresse IP</span><b>$(ip)</b></div>
+      <div><span>Adresse MAC</span><b>$(mac)</b></div>
+      <div><span>Durée de connexion</span><b>$(uptime)</b></div>
+      <div><span>Envoyé (upload)</span><b>$(bytes-in-nice)</b></div>
+      <div><span>Reçu (download)</span><b>$(bytes-out-nice)</b></div>
+      $(if remain-bytes-total)<div><span>Données restantes</span><b>$(remain-bytes-total-nice)</b></div>$(endif)
+      $(if session-time-left)<div><span>Temps restant sur le ticket</span><b>$(session-time-left)</b></div>$(endif)
     </div>
+    <form action="$(link-login)" name="login" onsubmit="return openLogin()">
+      <button class="btn" type="submit">Se Reconnecter</button>
+    </form>
   </div>
 </main>
 </body>
