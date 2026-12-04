@@ -37,7 +37,8 @@
       'username': page === 'login' ? '' : '7K2P9Q',
       'ip': '10.5.50.23', 'mac': 'AA:BB:CC:12:34:56', 'uptime': '1h12m', 'session-time-left': '22h48m',
       'bytes-in-nice': '18.4 MiB', 'bytes-out-nice': '312.7 MiB', 'login-by': 'http-chap', 'login-by-mac': 'no',
-      'trial': 'no', 'chap-id': '', 'chap-challenge': '',
+      'trial': 'yes', 'chap-id': '', 'chap-challenge': '', 'hostname': 'daouna.wifi', 'popup': '',
+      'remain-bytes-total': '1288490188', 'remain-bytes-total-nice': '1.2 GiB', 'refresh-timeout': '', 'blocked': 'no',
       'error': page === 'login-erreur' ? 'Code ou identifiant incorrect, veuillez réessayer' :
                page === 'error' ? "Le serveur d'authentification ne répond pas" : ''
     };
@@ -86,6 +87,7 @@
       var html = render(res[0], varsFor(page))
         .replace('<link rel="stylesheet" href="style.css">', '<style>' + res[1] + '</style>')
         .replace(/<script src="md5\.js"><\/script>/, '')
+        .replace('<head>', '<head><base href="' + new URL('hotspot/', location.href).href + '">')
         .replace(/location\.href\s*=\s*([^;]+);/g, 'parent.__nav($1);');
       frame.onload = function () {
         var w = frame.contentWindow, d = w.document;
