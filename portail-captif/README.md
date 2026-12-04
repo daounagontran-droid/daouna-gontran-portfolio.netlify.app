@@ -1,7 +1,7 @@
 # Portail captif DAOUNA Wi-Fi (MikroTik)
 
 Portail de connexion hotspot pour routeur MikroTik, au nom de DAOUNA.
-Fond vert foncé, nom **DAOUNA** en grand, champs blancs bordés de crème, bouton orange « Se Connecter » et tableau doré **Tarifs & Forfaits** (3 h 100 F, 6 h 200 F, 24 h 300 F, 1 mois 4 500 F).
+Fond vert foncé, logo « D » orange avec des ondes Wi-Fi, nom **DAOUNA** en grand, champs blancs bordés de crème, bouton orange « Se Connecter » et tableau doré **Tarifs & Forfaits** (3 h 100 F, 6 h 200 F, 24 h 300 F, 1 mois 4 500 F).
 
 - **Aperçu en ligne** : `apercu.html` (simule le routeur, aucune connexion réelle).
 - **Fichiers à envoyer au routeur** : dossier `hotspot/` (ou l'archive `portail-captif-daouna.zip`).
@@ -32,6 +32,7 @@ Aucune police ni image externe : la page s'affiche instantanément, même sans I
 ## Personnaliser
 
 - **Nom affiché** : remplacez `DAOUNA` dans les fichiers `.html`.
+- **Logo** : le bloc `<div class="logo">` en haut de chaque page (dessin SVG, aucune image à envoyer).
 - **Tarifs** : tableau `tariffs` de `login.html`.
 - **Téléphone** : bas de `login.html` et de `error.html`.
 - **Couleurs** : variables `--bg`, `--orange`, `--gold` en haut de `style.css`.

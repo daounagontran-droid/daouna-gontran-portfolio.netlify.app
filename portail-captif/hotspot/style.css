@@ -43,6 +43,11 @@ a:hover { text-decoration: underline; }
 
 /* ---------- En-tête ---------- */
 .brand { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.logo { width: 72px; height: 72px; margin-bottom: 10px; filter: drop-shadow(0 10px 22px rgba(255, 140, 0, .35)); }
+.logo svg { width: 100%; height: 100%; display: block; }
+.logo .arc { animation: arc 2.6s ease-in-out infinite; }
+.logo .arc + .arc { animation-delay: .3s; }
+@keyframes arc { 0%, 100% { opacity: .5; } 40% { opacity: 1; } }
 h1 { font-size: 40px; line-height: 1.1; font-weight: 900; letter-spacing: .06em; }
 .lead { font-size: 16px; font-weight: 500; color: var(--soft); text-align: center; }
 .brand-bar { width: 96px; height: 5px; border-radius: 5px; margin-top: 12px; background: linear-gradient(90deg, #3f8f5f, var(--orange)); }
